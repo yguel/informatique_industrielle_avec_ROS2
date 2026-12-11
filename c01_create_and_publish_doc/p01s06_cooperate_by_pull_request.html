@@ -266,9 +266,26 @@ Personne n’est un cas particulier, et le projet survit au départ de n’impor
 </a>
 </figure>
 </div>
+<p class="rubric">Autoriser les actions github : d’abord l’organisation, puis le dépôt</p>
+<p>Pour que la documentation du groupe soit publiée comme l’était la vôtre, il faut autoriser les actions github à écrire dans le dépôt, comme vous l’avez fait sur votre dépôt personnel : un fork ne recopie pas ces autorisations.</p>
+<p>Sur un dépôt qui appartient à une organisation, ce réglage est <strong>hérité</strong> : les droits des actions descendent de l’organisation vers le dépôt. Si l’organisation interdit l’écriture, le dépôt ne peut pas l’autoriser, quels que soient vos droits d’administrateur sur lui. Or les organisations github sont créées en <strong>lecture seule</strong>. Il faut donc commencer par l’organisation.</p>
+<p><strong>1. Au niveau de l’organisation</strong></p>
+<ol class="arabic simple">
+<li><p>cliquez sur votre photo de profil, <code class="docutils literal notranslate"><span class="pre">Your</span> <span class="pre">organizations</span></code>, puis sur le nom de votre organisation, et enfin sur l’onglet <code class="docutils literal notranslate"><span class="pre">Settings</span></code> — ceux de <strong>l’organisation</strong>, pas ceux du dépôt ;</p></li>
+<li><p>dans la colonne de gauche, section <code class="docutils literal notranslate"><span class="pre">Actions</span></code>, sous-section <code class="docutils literal notranslate"><span class="pre">General</span></code> ;</p></li>
+<li><p>dans la section <code class="docutils literal notranslate"><span class="pre">Workflow</span> <span class="pre">permissions</span></code>, cochez <code class="docutils literal notranslate"><span class="pre">Read</span> <span class="pre">and</span> <span class="pre">write</span> <span class="pre">permissions</span></code> ;</p></li>
+<li><p>cochez également <code class="docutils literal notranslate"><span class="pre">Allow</span> <span class="pre">GitHub</span> <span class="pre">Actions</span> <span class="pre">to</span> <span class="pre">create</span> <span class="pre">and</span> <span class="pre">approve</span> <span class="pre">pull</span> <span class="pre">requests</span></code> ;</p></li>
+<li><p>cliquez sur <code class="docutils literal notranslate"><span class="pre">Save</span></code>.</p></li>
+</ol>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Pour que la documentation du groupe soit publiée comme l’était la vôtre, il reste une chose à refaire sur le dépôt de l’organisation : rejouer <a class="reference internal" href="p01s05_www_doc.html#setup-git-actions"><span class="std std-ref">le réglage des actions github</span></a> (<code class="docutils literal notranslate"><span class="pre">Settings</span></code> → <code class="docutils literal notranslate"><span class="pre">Actions</span></code> → <code class="docutils literal notranslate"><span class="pre">General</span></code>), car un fork ne recopie pas ces autorisations.</p>
+<p>L’adresse directe de cette page est <code class="docutils literal notranslate"><span class="pre">https://github.com/organizations/mon_groupe/settings/actions</span></code>, en remplaçant <code class="docutils literal notranslate"><span class="pre">mon_groupe</span></code> par le nom de votre organisation.</p>
+</div>
+<p><strong>2. Au niveau du dépôt</strong></p>
+<p>L’option est maintenant disponible sur le dépôt : rejouez <a class="reference internal" href="p01s05_www_doc.html#setup-git-actions"><span class="std std-ref">le réglage des actions github</span></a> (<code class="docutils literal notranslate"><span class="pre">Settings</span></code> → <code class="docutils literal notranslate"><span class="pre">Actions</span></code> → <code class="docutils literal notranslate"><span class="pre">General</span></code> du dépôt <code class="docutils literal notranslate"><span class="pre">mon_groupe/info_indus_tutorial</span></code>), puis enregistrez.</p>
+<div class="admonition warning">
+<p class="admonition-title">Avertissement</p>
+<p>Si vous sautez la première étape, la case <code class="docutils literal notranslate"><span class="pre">Read</span> <span class="pre">and</span> <span class="pre">write</span> <span class="pre">permissions</span></code> du dépôt est grisée, ou bien elle revient d’elle-même à l’ancienne valeur après enregistrement. Ce n’est ni un bug ni un manque de droits sur le dépôt : c’est l’organisation qui impose la valeur. Le même mécanisme existe un cran au-dessus, au niveau d’un compte <strong>entreprise</strong>, pour les organisations qui en dépendent.</p>
 </div>
 <p class="rubric">Communiquer l’adresse du dépôt principal à tous les membres</p>
 <p>Sur la page d’accueil du dépôt de l’organisation, cliquez sur le bouton vert <code class="docutils literal notranslate"><span class="pre">Code</span></code> et copiez l’adresse <code class="docutils literal notranslate"><span class="pre">HTTPS</span></code> (voir la <a class="reference internal" href="p01s05_www_doc.html#get-git-remote-project-address"><span class="std std-ref">procédure du chapitre précédent</span></a>), puis diffusez-la au groupe. Elle est de la forme :</p>

@@ -9,6 +9,8 @@ Coopérer grâce aux pull requests
    github; pull request
    github; fork
    github; supprimer un dépôt
+   github; organisation
+   github; actions
 
 Jusqu'ici chacun a travaillé seul, sur **son** projet et sur **son** dépôt github.
 Nous allons maintenant passer au travail en équipe : tout le groupe va contribuer à **un seul et même dépôt**, que nous appellerons le **dépôt principal**.
@@ -134,9 +136,31 @@ Préparer le terrain
             :align: center
             :width: 80%
 
+      .. rubric:: Autoriser les actions github : d'abord l'organisation, puis le dépôt
+
+      Pour que la documentation du groupe soit publiée comme l'était la vôtre, il faut autoriser les actions github à écrire dans le dépôt, comme vous l'avez fait sur votre dépôt personnel : un fork ne recopie pas ces autorisations.
+
+      Sur un dépôt qui appartient à une organisation, ce réglage est **hérité** : les droits des actions descendent de l'organisation vers le dépôt. Si l'organisation interdit l'écriture, le dépôt ne peut pas l'autoriser, quels que soient vos droits d'administrateur sur lui. Or les organisations github sont créées en **lecture seule**. Il faut donc commencer par l'organisation.
+
+      **1. Au niveau de l'organisation**
+
+      #. cliquez sur votre photo de profil, ``Your organizations``, puis sur le nom de votre organisation, et enfin sur l'onglet ``Settings`` — ceux de **l'organisation**, pas ceux du dépôt ;
+      #. dans la colonne de gauche, section ``Actions``, sous-section ``General`` ;
+      #. dans la section ``Workflow permissions``, cochez ``Read and write permissions`` ;
+      #. cochez également ``Allow GitHub Actions to create and approve pull requests`` ;
+      #. cliquez sur ``Save``.
+
       .. note::
 
-         Pour que la documentation du groupe soit publiée comme l'était la vôtre, il reste une chose à refaire sur le dépôt de l'organisation : rejouer :ref:`le réglage des actions github<setup_git_actions>` (``Settings`` → ``Actions`` → ``General``), car un fork ne recopie pas ces autorisations.
+         L'adresse directe de cette page est ``https://github.com/organizations/mon_groupe/settings/actions``, en remplaçant ``mon_groupe`` par le nom de votre organisation.
+
+      **2. Au niveau du dépôt**
+
+      L'option est maintenant disponible sur le dépôt : rejouez :ref:`le réglage des actions github<setup_git_actions>` (``Settings`` → ``Actions`` → ``General`` du dépôt ``mon_groupe/info_indus_tutorial``), puis enregistrez.
+
+      .. warning::
+
+         Si vous sautez la première étape, la case ``Read and write permissions`` du dépôt est grisée, ou bien elle revient d'elle-même à l'ancienne valeur après enregistrement. Ce n'est ni un bug ni un manque de droits sur le dépôt : c'est l'organisation qui impose la valeur. Le même mécanisme existe un cran au-dessus, au niveau d'un compte **entreprise**, pour les organisations qui en dépendent.
 
       .. rubric:: Communiquer l'adresse du dépôt principal à tous les membres
 
