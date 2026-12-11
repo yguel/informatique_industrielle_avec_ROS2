@@ -209,7 +209,13 @@ Ajouter le contenu suivant dans le fichier ``.github/workflows/documentation.yml
    :linenos:
    :emphasize-lines: 40 
 
-Modifiez la ligne surlignée du fichier de workflow commençant par ``git clone ...``, pour que dans le workflow ce soit bien votre projet qui soit téléchargé. Remplacez ``https://github.com/yguel/informatique_industrielle_avec_ROS2.git`` par l'adresse ``HTTPS`` de votre dépôt github (MY_GIT_REMOTE_ADDRESS que vous pouvez récupérer en suivant la :ref:`procédure ci-dessus <get_git_remote_project_address>` (procédure pas-à-pas). Nous utilisons ici, l'adresse ``HTTPS`` pour que le workflow n'ait pas besoin de code d'accès pour cloner le dépôt. Comme le dépôt est publique c'est la méthode d'accès la plus simple pour le workflow.
+Dans la ligne surlignée, ``${{ github.repository }}`` est remplacé par github au moment où le workflow s'exécute, par ``propriétaire/nom_du_dépôt`` du dépôt qui exécute le workflow. Il n'y a donc rien à écrire en dur : le même fichier de workflow fonctionne dans votre dépôt comme dans n'importe quel autre.
+
+.. note::
+
+   La syntaxe ``${{ ... }}`` désigne une expression évaluée par github avant de lancer la commande. ``github.server_url`` donne de la même manière l'adresse du serveur, et permet d'écrire ``${{ github.server_url }}/${{ github.repository }}.git`` au lieu de ``https://github.com/${{ github.repository }}.git`` : utile si le dépôt est hébergé sur une autre instance que ``github.com``. La liste complète des variables disponibles est donnée dans la `documentation des contextes github actions <https://docs.github.com/fr/actions/reference/workflows-and-actions/contexts>`_.
+
+Nous utilisons ici l'adresse ``HTTPS`` pour que le workflow n'ait pas besoin de code d'accès pour cloner le dépôt. Comme le dépôt est publique c'est la méthode d'accès la plus simple pour le workflow.
 
 Par contre pour modifier le dépôt: action ``push``, il faut forcément des autorisations car le dépôt n'est pas en écriture pour tout le monde. C'est pour cela que dans le :ref:`workflow <github_workflow_doc>`, l'action ``Push changes`` lignes 49-54, a un champ particulier ``github_token`` qui permet d'authentifier le workflow pour qu'il puisse pousser les modifications sur le dépôt. Le mot de passe est généré automatiquement par GitHub, et les actions github auront le droit de pousser sur le dépôt une fois que vous aurez fait :ref:`les modifications dans les settings du projet ci-après<setup_git_actions>`.
 

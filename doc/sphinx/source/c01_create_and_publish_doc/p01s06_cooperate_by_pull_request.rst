@@ -136,10 +136,7 @@ Préparer le terrain
 
       .. note::
 
-         Pour que la documentation du groupe soit publiée comme l'était la vôtre, il reste deux choses à refaire sur le dépôt de l'organisation : |br|
-         1. rejouer :ref:`le réglage des actions github<setup_git_actions>` (``Settings`` → ``Actions`` → ``General``), car un fork ne recopie pas ces autorisations ; |br|
-         2. corriger dans le fichier ``.github/workflows/documentation.yml`` la ligne ``git clone ...``, qui pointe encore vers votre dépôt personnel, pour qu'elle pointe vers l'adresse ``HTTPS`` du dépôt de l'organisation. |br|
-         Faites ce second point plus tard, par une pull request : ce sera votre première contribution au dépôt du groupe.
+         Pour que la documentation du groupe soit publiée comme l'était la vôtre, il reste une chose à refaire sur le dépôt de l'organisation : rejouer :ref:`le réglage des actions github<setup_git_actions>` (``Settings`` → ``Actions`` → ``General``), car un fork ne recopie pas ces autorisations.
 
       .. rubric:: Communiquer l'adresse du dépôt principal à tous les membres
 
