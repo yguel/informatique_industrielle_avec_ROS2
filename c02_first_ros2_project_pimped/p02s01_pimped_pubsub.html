@@ -28,7 +28,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Recherche" href="../search.html" />
     <link rel="next" title="Utiliser la librairie generate_parameter_library" href="p02s02_add_parameters.html" />
-    <link rel="prev" title="Tutoriel ROS2 épicé" href="p02s00_index.html" /> 
+    <link rel="prev" title="Prérequis : installer et tester Docker" href="p02s00_install_docker.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -55,6 +55,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../c00_introduction/p00s00_index.html">Introduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../c01_create_and_publish_doc/p01s00_index.html">Premier projet &amp; doc</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="p02s00_index.html">Tutoriel ROS2 épicé</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="p02s00_install_docker.html">Prérequis : installer et tester Docker</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Rappels : setup ROS2</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#premiers-pas-avec-le-tutoriel-scara">Premiers pas avec le tutoriel SCARA</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#extension-vscode-pour-ros2">Extension vscode pour ROS2</a></li>
@@ -104,14 +105,14 @@
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Ce chapitre, et les suivants, s’appuient sur <strong>Docker</strong>. Si vous ne l’avez pas encore
-sur votre machine, installez-le en suivant <span class="xref std std-doc">p02s00_install_docker</span>.</p>
+sur votre machine, installez-le en suivant <a class="reference internal" href="p02s00_install_docker.html"><span class="doc">Prérequis : installer et tester Docker</span></a>.</p>
 <p><strong>Si Docker est déjà installé, ne le réinstallez pas.</strong> Une commande suffit à le
 vérifier :</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>hello-world
 </pre></div>
 </div>
 <p>Si vous voyez <code class="docutils literal notranslate"><span class="pre">Hello</span> <span class="pre">from</span> <span class="pre">Docker!</span></code>, tout est en place et vous pouvez continuer.
-Sinon, la page <span class="xref std std-ref">install_docker</span> explique quoi faire selon le message obtenu.</p>
+Sinon, la page <a class="reference internal" href="p02s00_install_docker.html#install-docker"><span class="std std-ref">Prérequis : installer et tester Docker</span></a> explique quoi faire selon le message obtenu.</p>
 </div>
 <p>Un projet ROS2 se compile et s’exécute dans ce que l’on appelle un <code class="docutils literal notranslate"><span class="pre">workspace</span></code> souvent abrévié en <code class="docutils literal notranslate"><span class="pre">ws</span></code> dans lequel se trouve un répertoire <code class="docutils literal notranslate"><span class="pre">src</span></code> qui contient les packages ROS2 que vous allez créer ou que vous allez utiliser.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/info_indus/
@@ -330,7 +331,7 @@ ros2<span class="w"> </span>pkg<span class="w"> </span>create<span class="w"> </
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
-        <a href="p02s00_index.html" class="btn btn-neutral float-left" title="Tutoriel ROS2 épicé" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+        <a href="p02s00_install_docker.html" class="btn btn-neutral float-left" title="Prérequis : installer et tester Docker" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
         <a href="p02s02_add_parameters.html" class="btn btn-neutral float-right" title="Utiliser la librairie generate_parameter_library" accesskey="n" rel="next">Suivant <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

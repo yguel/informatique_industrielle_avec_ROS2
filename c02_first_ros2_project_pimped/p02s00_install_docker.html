@@ -1,0 +1,316 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="fr" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prérequis : installer et tester Docker &mdash; Documentation Cours d&#39;Informatique Industrielle avec ROS2 1.0.0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=2f145f6b" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=05dadb3a"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=30646c52"></script>
+      <script src="../_static/translations.js?v=e6b791cb"></script>
+      <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Recherche" href="../search.html" />
+    <link rel="next" title="Rappels : setup ROS2" href="p02s01_pimped_pubsub.html" />
+    <link rel="prev" title="Tutoriel ROS2 épicé" href="p02s00_index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Cours d'Informatique Industrielle avec ROS2
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Rechercher docs" aria-label="Rechercher docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Informatique Industrielle &amp; ROS2</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../c00_introduction/p00s00_index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c01_create_and_publish_doc/p01s00_index.html">Premier projet &amp; doc</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="p02s00_index.html">Tutoriel ROS2 épicé</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Prérequis : installer et tester Docker</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#d-abord-avez-vous-deja-docker">D’abord : avez-vous déjà Docker ?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#installer-docker">Installer Docker</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ce-qu-il-faut-savoir-pour-s-en-servir">Ce qu’il faut savoir pour s’en servir</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#mettre-en-route-un-projet-du-cours">Mettre en route un projet du cours</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="p02s01_pimped_pubsub.html">Rappels : setup ROS2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p02s01_pimped_pubsub.html#premiers-pas-avec-le-tutoriel-scara">Premiers pas avec le tutoriel SCARA</a></li>
+<li class="toctree-l2"><a class="reference internal" href="p02s02_add_parameters.html">Utiliser la librairie generate_parameter_library</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../c03_test_your_code/p03s00_index.html">Tester le code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c04_collaborate_with_coders/p04s00_index.html">Les outils nécessaires pour collaborer entre codeurs</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Travaux Pratiques</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s00_index.html">système 5 barres de dessin robotisé avec Raspberry Pi et ROS2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../p01_rpi_ubuntu_as_a_ros2_robotic_platform/p51s00_index.html">Ubuntu &amp; RPi &amp; ROS2</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Cours d'Informatique Industrielle avec ROS2</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="p02s00_index.html">Tutoriel ROS2 épicé</a></li>
+      <li class="breadcrumb-item active">Prérequis : installer et tester Docker</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/c02_first_ros2_project_pimped/p02s00_install_docker.rst.txt" rel="nofollow"> Afficher la source de la page</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="prerequis-installer-et-tester-docker">
+<span id="install-docker"></span><h1>Prérequis : installer et tester Docker<a class="headerlink" href="#prerequis-installer-et-tester-docker" title="Lien vers cette rubrique"></a></h1>
+<p id="index-0">Plusieurs projets de ce cours s’exécutent dans un <strong>conteneur Docker</strong> : un environnement
+complet, livré avec ROS 2 et ses dépendances déjà installés, identique sur toutes les
+machines. C’est ce qui permet d’avoir le même comportement sur un poste de la salle, sur
+un portable personnel et sur le serveur d’intégration continue.</p>
+<p>Cette page est le <strong>seul</strong> endroit du cours où l’installation de Docker est décrite. Les
+chapitres qui en ont besoin y renvoient.</p>
+<section id="d-abord-avez-vous-deja-docker">
+<span id="docker-deja-installe"></span><h2>D’abord : avez-vous déjà Docker ?<a class="headerlink" href="#d-abord-avez-vous-deja-docker" title="Lien vers cette rubrique"></a></h2>
+<p><strong>Si Docker est déjà installé sur votre machine, ne réinstallez rien</strong> : passez directement
+à la suite de votre chapitre. Pour le savoir, une seule commande :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>hello-world
+</pre></div>
+</div>
+<p>Trois réponses possibles.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 42.0%" />
+<col style="width: 58.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Ce que vous voyez</p></th>
+<th class="head"><p>Ce que cela signifie</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Hello</span> <span class="pre">from</span> <span class="pre">Docker!</span></code> suivi d’un paragraphe d’explications</p></td>
+<td><p><strong>Tout est en place.</strong> Rien à installer, rien à configurer : retournez à votre chapitre.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">docker:</span> <span class="pre">command</span> <span class="pre">not</span> <span class="pre">found</span></code></p></td>
+<td><p>Docker n’est pas installé : suivez la section ci-dessous correspondant à votre système.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">permission</span> <span class="pre">denied</span> <span class="pre">while</span> <span class="pre">trying</span> <span class="pre">to</span> <span class="pre">connect</span> <span class="pre">to</span> <span class="pre">the</span> <span class="pre">Docker</span> <span class="pre">daemon</span> <span class="pre">socket</span></code></p></td>
+<td><p>Docker est installé, mais votre compte n’a pas le droit de lui parler. Il ne manque
+que l’étape « groupe <code class="docutils literal notranslate"><span class="pre">docker</span></code> » décrite dans l’onglet Linux.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Astuce</p>
+<p>Deux commandes utiles pour compléter le diagnostic :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>--version<span class="w">     </span><span class="c1"># la version du client, s'il est installé</span>
+docker<span class="w"> </span>info<span class="w">          </span><span class="c1"># l'état du démon ; échoue si le service n'est pas démarré</span>
+</pre></div>
+</div>
+<p>Si <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">info</span></code> se plaint que le démon ne tourne pas, sous Linux :
+<code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">systemctl</span> <span class="pre">start</span> <span class="pre">docker</span></code> (et <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">systemctl</span> <span class="pre">enable</span> <span class="pre">docker</span></code> pour qu’il démarre
+au prochain allumage). Sous Windows et macOS, il suffit de lancer Docker Desktop.</p>
+</div>
+</section>
+<section id="installer-docker">
+<h2>Installer Docker<a class="headerlink" href="#installer-docker" title="Lien vers cette rubrique"></a></h2>
+<p>Choisissez l’onglet correspondant à votre système.</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-0">
+Linux</label><div class="sd-tab-content docutils">
+<p>Suivez les instructions officielles : <a class="reference external" href="https://docs.docker.com/engine/install/">installer Docker Engine</a>
+(pour Ubuntu : <a class="reference external" href="https://docs.docker.com/engine/install/ubuntu/">installer Docker Engine sur Ubuntu</a>).</p>
+<p>Ajoutez ensuite votre compte au groupe <code class="docutils literal notranslate"><span class="pre">docker</span></code>, sans quoi il faudra préfixer chaque
+commande par <code class="docutils literal notranslate"><span class="pre">sudo</span></code> :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>usermod<span class="w"> </span>-aG<span class="w"> </span>docker<span class="w"> </span><span class="nv">$USER</span>
+</pre></div>
+</div>
+<p>Fermez puis rouvrez votre session — un changement de groupe n’est pris en compte qu’à
+la connexion — puis vérifiez :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>hello-world
+</pre></div>
+</div>
+<p>Voir aussi les <a class="reference external" href="https://docs.docker.com/engine/install/linux-postinstall/">étapes post-installation</a>
+de la documentation Docker.</p>
+</div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-1">
+Windows</label><div class="sd-tab-content docutils">
+<p>Installez <a class="reference external" href="https://docs.docker.com/desktop/setup/install/windows-install/">Docker Desktop pour Windows</a>,
+en choisissant le moteur <strong>WSL 2</strong> (c’est le choix par défaut).</p>
+<p>Puis, dans <code class="docutils literal notranslate"><span class="pre">Settings</span></code> → <code class="docutils literal notranslate"><span class="pre">Resources</span></code> → <code class="docutils literal notranslate"><span class="pre">WSL</span> <span class="pre">integration</span></code>, activez l’intégration pour
+votre distribution <code class="docutils literal notranslate"><span class="pre">Ubuntu-24.04</span></code>. La commande <code class="docutils literal notranslate"><span class="pre">docker</span></code> devient alors utilisable
+<strong>depuis le terminal Ubuntu de WSL</strong>, ce qui est ce dont nous avons besoin.</p>
+<p>Vérifiez depuis le terminal Ubuntu :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>hello-world
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-2" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-2">
+macOS</label><div class="sd-tab-content docutils">
+<p>Installez <a class="reference external" href="https://docs.docker.com/desktop/setup/install/mac-install/">Docker Desktop pour Mac</a>,
+en prenant la version correspondant à votre processeur (Apple Silicon ou Intel).</p>
+<p>Vérifiez dans un terminal :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>hello-world
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="ce-qu-il-faut-savoir-pour-s-en-servir">
+<h2>Ce qu’il faut savoir pour s’en servir<a class="headerlink" href="#ce-qu-il-faut-savoir-pour-s-en-servir" title="Lien vers cette rubrique"></a></h2>
+<p>Vous n’aurez pas à écrire de commandes <code class="docutils literal notranslate"><span class="pre">docker</span></code> à la main dans ce cours : chaque projet
+fournit un script qui s’en charge. Trois notions suffisent néanmoins à comprendre ce qui
+se passe.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 78.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Terme</p></th>
+<th class="head"><p>Ce que c’est</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>image</strong></p></td>
+<td><p>un système de fichiers figé, contenant ROS 2 et les dépendances du projet. Elle se
+construit une fois, puis se réutilise. <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">images</span></code> les liste.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>conteneur</strong></p></td>
+<td><p>une exécution de cette image, isolée du reste de votre machine. Il démarre en
+quelques secondes et disparaît à la sortie. <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">ps</span></code> montre ceux qui tournent.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>montage</strong> (<em>volume</em>)</p></td>
+<td><p>un dossier de <strong>votre</strong> machine rendu visible dans le conteneur. C’est ainsi que
+vous éditez le code avec votre éditeur habituel pendant qu’il se compile dans le
+conteneur.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Avertissement</p>
+<p>Ce qui est écrit <strong>dans</strong> un conteneur, hors des dossiers montés, disparaît quand il
+s’arrête. Votre code, lui, est en sécurité : il vit sur votre machine et n’est que
+monté dans le conteneur. Mais n’installez rien d’important à l’intérieur sans le
+reporter dans le <code class="docutils literal notranslate"><span class="pre">Dockerfile</span></code> du projet, sinon le travail sera perdu au conteneur
+suivant.</p>
+</div>
+</section>
+<section id="mettre-en-route-un-projet-du-cours">
+<span id="docker-demarrer-projet"></span><h2>Mettre en route un projet du cours<a class="headerlink" href="#mettre-en-route-un-projet-du-cours" title="Lien vers cette rubrique"></a></h2>
+<p>Les projets du cours vivent dans le dépôt du cours, et chacun fournit dans son dossier
+<code class="docutils literal notranslate"><span class="pre">docker/</span></code> un script <code class="docutils literal notranslate"><span class="pre">start.sh</span></code> qui fait tout : construire l’image si besoin, lancer le
+conteneur, monter vos sources et vous donner une ligne de commande dedans.</p>
+<p><strong>Un.</strong> Récupérer le dépôt du cours, une fois pour toutes :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span>~/info_indus<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>~/info_indus
+git<span class="w"> </span>clone<span class="w"> </span>https://github.com/yguel/informatique_industrielle_avec_ROS2.git
+</pre></div>
+</div>
+<p><strong>Deux.</strong> Aller dans le dossier <code class="docutils literal notranslate"><span class="pre">docker</span></code> du projet qui vous intéresse. Pour la simulation
+du système 5 barres, utilisée au <a class="reference internal" href="../c03_test_your_code/p03s00_index.html"><span class="doc">chapitre 3</span></a> :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/info_indus/informatique_industrielle_avec_ROS2/mujoco/five_bars_ws/docker
+</pre></div>
+</div>
+<p><strong>Trois.</strong> Lancer le script :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./start.sh
+</pre></div>
+</div>
+<p>Vous obtenez une invite de commande <strong>à l’intérieur du conteneur</strong>, dans un environnement
+où ROS 2 est déjà chargé et le projet déjà compilé. Les commandes <code class="docutils literal notranslate"><span class="pre">ros2</span></code> s’y tapent
+normalement. <code class="docutils literal notranslate"><span class="pre">exit</span></code> referme le conteneur.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">start.sh</span></code> se moque du dossier depuis lequel on l’appelle : il retrouve ses chemins
+tout seul. Les deux formes ci-dessous sont équivalentes, choisissez celle que vous
+préférez :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>.../five_bars_ws/docker<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./start.sh<span class="w">     </span><span class="c1"># on se place dans docker/</span>
+<span class="nb">cd</span><span class="w"> </span>.../five_bars_ws<span class="w">       </span><span class="o">&amp;&amp;</span><span class="w"> </span>docker/start.sh<span class="w"> </span><span class="c1"># on reste à la racine du projet</span>
+</pre></div>
+</div>
+<p>Le reste de la documentation utilise la seconde, plus courte à écrire.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>La première construction d’une image prend une dizaine de minutes et télécharge
+plusieurs gigaoctets. Les fois suivantes sont immédiates : Docker garde l’image
+construite. Prévoyez donc de la lancer une première fois <strong>avant</strong> la séance, sur une
+connexion correcte.</p>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
+        <a href="p02s00_index.html" class="btn btn-neutral float-left" title="Tutoriel ROS2 épicé" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+        <a href="p02s01_pimped_pubsub.html" class="btn btn-neutral float-right" title="Rappels : setup ROS2" accesskey="n" rel="next">Suivant <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Manuel YGUEL.</p>
+  </div>
+
+  Compilé avec <a href="https://www.sphinx-doc.org/">Sphinx</a> en utilisant un
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thème</a>
+    fourni par <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
